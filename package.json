@@ -1,0 +1,26 @@
+{
+  "name": "bilibili-margin-mod",
+  "version": "0.49.1",
+  "private": true,
+  "description": "基于改造外观的 B 站界面扩展",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "pack": "npm run build && cd dist && rm -f ../margin.zip && zip -qrX ../margin.zip .",
+    "pack:firefox": "npm run pack && node scripts/firefox.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "fonts": "python3 scripts/slice-fonts.py"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@vgpu/wgsl": "^0.6.0",
+    "playwright": "^1.64.1",
+    "typescript": "^5.6.0",
+    "vgpu": "^0.6.0",
+    "vite": "^8.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}
